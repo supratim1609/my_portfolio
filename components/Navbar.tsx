@@ -25,6 +25,7 @@ export function Navbar() {
     { name: "Presence", href: "/#presence" },
     { name: "Articles", href: "/blog" },
     { name: "FlockML", href: "https://flockml.qd.je" },
+    { name: "Connect", href: "/connect" },
   ];
 
   return (

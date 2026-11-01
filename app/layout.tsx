@@ -108,6 +108,7 @@ export default function RootLayout({
       "https://www.linkedin.com/in/supratimdhara/",
       "https://x.com/supratimtwt",
       "https://github.com/supratim1609",
+      "https://www.instagram.com/dhara_apk",
       "https://medium.com/@supratimdhara0"
     ],
     "knowsAbout": ["Systems Architecture", "Software Engineering", "AI Systems", "React", "Next.js", "TypeScript", "Node.js", "Infrastructure"],

@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import Link from "next/link";
 
 export default function Footer() {
   const containerRef = useRef(null);
@@ -29,13 +30,13 @@ export default function Footer() {
       </div>
 
       <div className="relative z-10 max-w-[1200px] mx-auto flex justify-center items-center pb-24 border-b border-white/[0.04]">
-        <a href="mailto:supratimdhara0@gmail.com" className="group relative inline-block">
+        <Link href="/connect" className="group relative inline-block">
           <h2 className="text-[6vw] sm:text-[4vw] font-medium text-white tracking-tight opacity-50 group-hover:opacity-100 transition-opacity duration-700">
             Start a project
           </h2>
           {/* Subtle ghostly glow that tracks behind text */}
           <div className="absolute inset-0 -z-10 bg-white/0 group-hover:bg-white/5 blur-xl transition-all duration-700 rounded-full scale-150" />
-        </a>
+        </Link>
       </div>
 
       {/* Standard Footer Area */}
