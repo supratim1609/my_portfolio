@@ -1,28 +1,34 @@
 # Supratim Dhara
 
-## Identity
-Supratim Dhara is a Systems Architect, Software Engineer, and Founder. He specializes in scalable digital infrastructure, AI-powered systems, commerce ecosystems, and operational technology.
+> Software engineer, systems builder, and technical founder based in Kolkata, India.
+> Canonical URL: https://supratimdev.qzz.io
 
-## Core Competencies
-- Systems Architecture & Infrastructure Design
-- Full-stack Software Engineering (Web, Mobile, Cloud)
-- Artificial Intelligence System Integration
-- Creating highly performant and secure B2B software and tools
+## Summary
+Supratim Dhara builds production-grade mobile and backend systems, distributed AI inference runtimes, and developer tooling. His work spans Flutter & Dart engineering, distributed systems, Rust/WebAssembly, high-concurrency event verification infrastructure, and technical leadership.
 
-## Current Work & Projects
-1. **FlockML**: A decentralized WebAssembly architecture for asynchronous training and inference of Foundation Models. Turning web traffic into a high-performance distributed GPU cluster natively in the browser.
-2. **Rivet Framework**: An open-source tool built for software engineers, acting as a hyper-optimized web shell and development toolchain.
-3. **Kolkata Police Traffic Department Data App**: Civic technology built to streamline data and operations for traffic enforcement in Kolkata.
-4. **Pehchaan Kiosk**: A massive identity and utility kiosk system deployed to assist rural populations, facilitating thousands of ID prints daily.
-5. **Alloyes E-commerce**: A fully comprehensive B2B commerce ecosystem with real-time inventory and highly customized user routing.
+## Experience
+- **BechoHub** — Co-founder & CTO (Current): Commerce infrastructure, real-time inventory services, payment gateway integrations, Node.js, PostgreSQL, Redis, AWS.
+- **Calverts Digital Technologies** — Chief Technology Officer (July 2025 — December 2025): Technical strategy, systems architecture, and production engineering delivery.
+- **PegMan** — Founding Mobile Engineer: Core mobile application architecture and client engineering foundations.
+- **Earlier**: Google Developer Student Clubs, UEM Kolkata (App Development Lead, 2023–2024), WaterDrops, 3sGroomers (Engineering Internship), early-stage startups, and independent freelance engineering.
 
-## Work Philosophy
-Supratim believes that great software should feel inevitable. He spends his time at the intersection of systems engineering and product design, trying to build infrastructure that survives contact with real users without breaking.
+## Selected Engineering Case Studies
+- **FlockML** (https://supratimdev.qzz.io/work/flockml | Docs: https://supratimdev.qzz.io/flock-ml/docs): Experimental distributed AI inference runtime splitting 30-layer SmolLM2-135M across two partitions over TLS 1.3 / mTLS with OpenAI-compatible REST & SSE interfaces, bounded queues/backpressure (43/43 tests passing), alongside a 38KB Rust/WebAssembly edge core.
+- **Rivet** (https://supratimdev.qzz.io/work/rivet): High-performance multi-isolate Dart backend framework with prefix trie router and Shelf adapter; reported 35,786 req/s vs. 8,612 req/s for Shelf (4.15x) with 2.79 ms average latency in v1.2.0 local benchmarks.
+- **Production QR Infrastructure** (https://supratimdev.qzz.io/work/qr-infrastructure): Registration, signed pass generation, and gate verification systems handling 55,000+ registrations and 47,000+ QR scans in a 3-day production event deployment, plus 200,000+ QR-pass infrastructure experience across deployments.
+- **bloc_event_debouncer** (https://supratimdev.qzz.io/work/bloc-event-debouncer): Open-source Flutter/Dart EventTransformer package for BLoC event debouncing and trailing throttling (100+ downloads at measurement).
 
-## Contact & Links
-- Location: Kolkata, India
+## Speaking & Writing
+- **FlutterCon India 2026 Speaker**: "Zero to 200,000 Users: Architecting Production-Grade Flutter Systems That Don't Break."
+- **Other Talks & Judging**: DevFest Ahlen (Germany), Flutter India Roadshow 2024, 50+ technical talks, hackathon judge (Diversion 2025 & 2026, Binary 2025 & 2026, Rebase 01).
+- **Engineering Journal**: https://supratimdev.qzz.io/blog (RSS: https://supratimdev.qzz.io/feed.xml)
+- **Resume / CV**: https://supratimdev.qzz.io/resume
+
+## Contact & Profiles
 - Email: supratimdhara0@gmail.com
-- LinkedIn: https://www.linkedin.com/in/supratimdhara/
-- Twitter / X: https://x.com/supratimtwt
+- Connect Page: https://supratimdev.qzz.io/connect
 - GitHub: https://github.com/supratim1609
+- LinkedIn: https://www.linkedin.com/in/supratimdhara/
+- X: https://x.com/supratimtwt
+- Instagram: https://www.instagram.com/stilldhara/
 - Medium: https://medium.com/@supratimdhara0

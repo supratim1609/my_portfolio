@@ -1,25 +1,22 @@
-"use client";
-
-import { motion } from "framer-motion";
-import Projects from "@/components/Projects";
-import Manifesto from "@/components/Manifesto";
-import Experience from "@/components/Experience";
-import TechPresence from "@/components/TechPresence";
 import Hero from "@/components/Hero";
+import Experience from "@/components/Experience";
+import SelectedWork from "@/components/SelectedWork";
+import TheNumbers from "@/components/TheNumbers";
+import JournalPreview from "@/components/JournalPreview";
+import AboutSection from "@/components/AboutSection";
+import { getSortedPostsData } from "@/lib/blog";
 
 export default function Home() {
+  const posts = getSortedPostsData();
+
   return (
-    <motion.main 
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-      className="bg-[#050505] min-h-screen w-full max-w-[100vw] overflow-x-hidden selection:bg-white selection:text-black"
-    >
+    <main id="main-content" className="bg-[#0C0C0D] text-[#F2EFE9] min-h-dvh w-full">
       <Hero />
-      <Manifesto />
-      <Projects />
       <Experience />
-      <TechPresence />
-    </motion.main>
+      <SelectedWork />
+      <TheNumbers />
+      <JournalPreview posts={posts} />
+      <AboutSection />
+    </main>
   );
 }

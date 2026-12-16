@@ -1,99 +1,110 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useState, useRef } from "react";
-import WarpingGrid from "./WarpingGrid";
+import { useRef } from "react";
+import Link from "next/link";
 
 export default function Hero() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const containerRef = useRef(null);
-
+  const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end start"]
+    offset: ["start start", "end start"],
   });
 
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: e.clientX,
-        y: e.clientY,
-      });
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  const headline = "Supratim Dhara. Engineering the Inevitable.";
-  const words = headline.split(" ");
+  const shiftLeft = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const shiftRight = useTransform(scrollYProgress, [0, 1], [0, 40]);
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 
   return (
-    <section id="home" ref={containerRef} className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-12 overflow-hidden selection:bg-white selection:text-black">
-      {/* The Warping Grid Background with Parallax */}
-      <motion.div className="absolute inset-0 z-0" style={{ y: backgroundY }}>
-        <WarpingGrid />
-      </motion.div>
-
-      {/* Subtle Red Spot Glow on Mouse */}
-      <motion.div 
-        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-1000 opacity-50 mix-blend-screen"
-        animate={{
-          background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255, 59, 48, 0.06), transparent 40%)`
+    <section
+      ref={containerRef}
+      id="home"
+      className="relative min-h-dvh pt-12 pb-10 px-6 sm:px-10 lg:px-16 flex flex-col justify-between border-b border-[rgba(242,239,233,0.12)] overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(900px circle at 50% 42%, rgba(242,239,233,0.035), transparent 65%)",
         }}
-        transition={{ type: "tween", ease: "linear", duration: 0.1 }}
       />
 
-      <motion.div 
-        className="max-w-5xl mx-auto px-6 lg:px-8 relative z-10 w-full"
-        style={{ y: textY, opacity }}
+      <motion.div
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="relative mx-auto w-full max-w-[1440px]"
       >
+        <span className="text-xl sm:text-2xl font-serif tracking-tight text-[#F2EFE9]">
+          Supratim Dhara<span className="text-[#EE4B3E]">.</span>
+        </span>
+      </motion.div>
 
+      <motion.div
+        style={{ scale: heroScale, opacity: heroOpacity }}
+        className="relative mx-auto w-full max-w-[1440px] my-auto py-12 sm:py-16"
+      >
+        <h1 className="text-[11vw] sm:text-[7.6vw] lg:text-[6.4vw] font-bold tracking-[-0.045em] leading-[0.9] text-[#F2EFE9]">
+          <span className="block overflow-hidden pb-1">
+            <motion.span
+              style={{ x: shiftLeft }}
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="block"
+            >
+              I BUILD THINGS THAT WORK.
+            </motion.span>
+          </span>
 
-        <h1 className="text-[11vw] sm:text-6xl md:text-7xl lg:text-[5.5rem] font-medium tracking-tight text-white mb-6 sm:mb-8 leading-[1.1] sm:leading-[1.05] flex flex-wrap justify-start gap-x-3 sm:gap-x-4 gap-y-1 sm:gap-y-2">
-          {words.map((word, idx) => (
-            <span key={idx} className="overflow-hidden pb-2 sm:pb-4 -mb-2 sm:-mb-4">
-              <motion.span
-                className={`inline-block ${idx >= 2 ? "text-white/40" : ""}`}
-                initial={{ y: "100%" }}
-                animate={{ y: 0 }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.1 + idx * 0.05,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-              >
-                {word}
-              </motion.span>
-            </span>
-          ))}
+          <span className="block overflow-hidden pb-2 mt-2 sm:mt-3">
+            <motion.span
+              style={{ x: shiftRight }}
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.85, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="block"
+            >
+              AND SOMETIMES, THINGS THAT{" "}
+              <em className="font-serif italic font-normal text-[#EE4B3E] pr-1">
+                SHOULDN&apos;T
+              </em>{" "}
+              BE POSSIBLE.
+            </motion.span>
+          </span>
         </h1>
+      </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="text-lg sm:text-xl text-[#A1A1A1] max-w-2xl font-light leading-relaxed"
-        >
-          <span className="text-white font-normal">Flutter Engineer</span> who evolved into a <span className="text-white font-normal">Systems Architect</span>. I build resilient digital infrastructure, scalable backend systems, and highly secure platforms engineered to thrive under extreme reliability constraints.
-        </motion.p>
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="relative mx-auto w-full max-w-[1440px] pt-6 border-t border-[rgba(242,239,233,0.12)] flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[#8E8C86]"
+      >
+        <span>Software Engineer · Systems Builder · Technical Founder</span>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 flex items-center flex-wrap gap-x-3 gap-y-2 text-xs sm:text-sm font-mono text-[#777777]"
-        >
-          {["Flutter", "Dart", "Mobile Architecture", "State Management", "Performance", "Scalability"].map((tech, i, arr) => (
-            <div key={tech} className="flex items-center gap-3">
-              <span className="uppercase tracking-widest hover:text-white transition-colors duration-300 cursor-default">{tech}</span>
-              {i !== arr.length - 1 && <span className="text-white/[0.1]">•</span>}
-            </div>
-          ))}
-        </motion.div>
+        <div className="flex items-center gap-4 sm:gap-6">
+          <Link
+            href="#work"
+            className="inline-flex items-center min-h-[44px] px-1 text-[#F2EFE9] hover:text-[#EE4B3E] transition-colors"
+          >
+            Work
+          </Link>
+          <Link
+            href="/connect"
+            className="inline-flex items-center min-h-[44px] px-1 text-[#F2EFE9] hover:text-[#EE4B3E] transition-colors"
+          >
+            Connect
+          </Link>
+          <Link
+            href="#experience"
+            className="inline-flex items-center min-h-[44px] px-1 text-[#EE4B3E] hover:text-[#F2EFE9] transition-colors uppercase tracking-widest"
+          >
+            ↓ 01
+          </Link>
+        </div>
       </motion.div>
     </section>
   );

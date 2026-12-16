@@ -2,87 +2,44 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Copy, Check, Mail, BookOpen } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowUpRight, Check, Copy } from "lucide-react";
 
-// Crisp inline SVGs for brand logos
-function GitHubIcon({ className = "w-4 h-4" }: { className?: string }) {
-  return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.699-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.379.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"
-      />
-    </svg>
-  );
-}
-
-function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
-  return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-    </svg>
-  );
-}
-
-function TwitterIcon({ className = "w-4 h-4" }: { className?: string }) {
-  return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
-
-function LinkedInIcon({ className = "w-4 h-4" }: { className?: string }) {
-  return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
-      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-    </svg>
-  );
-}
-
-const LINKS = [
+const CHANNELS = [
   {
-    title: "GitHub",
-    subtitle: "@supratim1609",
-    url: "https://github.com/supratim1609",
-    isExternal: true,
-    icon: <GitHubIcon className="w-4 h-4 text-white" />,
+    index: "01",
+    label: "GitHub",
+    handle: "@supratim1609",
+    href: "https://github.com/supratim1609",
+    external: true,
   },
   {
-    title: "Instagram",
-    subtitle: "@dhara_apk",
-    url: "https://instagram.com/dhara_apk",
-    isExternal: true,
-    icon: <InstagramIcon className="w-4 h-4 text-[#E1306C]" />,
+    index: "02",
+    label: "LinkedIn",
+    handle: "in/supratimdhara",
+    href: "https://www.linkedin.com/in/supratimdhara/",
+    external: true,
   },
   {
-    title: "X (Twitter)",
-    subtitle: "@supratimtwt",
-    url: "https://x.com/supratimtwt",
-    isExternal: true,
-    icon: <TwitterIcon className="w-4 h-4 text-white" />,
+    index: "03",
+    label: "X (Twitter)",
+    handle: "@supratimtwt",
+    href: "https://x.com/supratimtwt",
+    external: true,
   },
   {
-    title: "LinkedIn",
-    subtitle: "in/supratimdhara",
-    url: "https://www.linkedin.com/in/supratimdhara/",
-    isExternal: true,
-    icon: <LinkedInIcon className="w-4 h-4 text-[#0A66C2]" />,
+    index: "04",
+    label: "Instagram",
+    handle: "@stilldhara",
+    href: "https://www.instagram.com/stilldhara/",
+    external: true,
   },
   {
-    title: "Blogs and Articles",
-    subtitle: "/blog",
-    url: "/blog",
-    isExternal: false,
-    icon: <BookOpen className="w-4 h-4 text-[#F59E0B]" />,
-  },
-  {
-    title: "Email",
-    subtitle: "supratimdhara0@gmail.com",
-    url: "mailto:supratimdhara0@gmail.com",
-    isExternal: true,
-    icon: <Mail className="w-4 h-4 text-[#FF3B30]" />,
+    index: "05",
+    label: "Writing",
+    handle: "/blog",
+    href: "/blog",
+    external: false,
   },
 ];
 
@@ -93,99 +50,128 @@ export default function ConnectClient() {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText("supratimdhara0@gmail.com");
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 2200);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#E5E5E5] flex flex-col justify-between py-20 px-6 font-sans">
-      <div className="w-full max-w-md mx-auto">
-        {/* Profile Header */}
-        <div className="mb-12">
+    <main className="min-h-[92dvh] bg-[#0C0C0D] text-[#F2EFE9] pt-10 pb-24 px-5 sm:px-8 lg:px-12 flex flex-col justify-between">
+      <div className="mx-auto w-full max-w-[1440px]">
+        <div className="flex flex-wrap items-center justify-start gap-5 pb-6 border-b border-[rgba(242,239,233,0.12)] font-mono text-[11px] uppercase tracking-widest text-[#8E8C86]">
           <Link
             href="/"
-            className="text-xs font-mono text-[#666666] hover:text-white transition-colors block mb-8"
+            className="inline-flex items-center gap-2 min-h-[44px] hover:text-[#F2EFE9] transition-colors"
           >
-            ← supratim.dev
+            <ArrowLeft size={13} aria-hidden="true" />
+            <span>SUPRATIM®</span>
           </Link>
-
-          <h1 className="text-3xl font-semibold tracking-tight text-white mb-2">
-            Supratim Dhara
-          </h1>
-          <p className="text-sm text-[#888888] font-light">
-            Systems Architect & Founder · Kolkata, India
-          </p>
+          <span>KOLKATA, INDIA</span>
+          <span className="text-[#EE4B3E]">OPEN TO CONVERSATIONS</span>
         </div>
 
-        {/* Minimal Link List with App Logos */}
-        <div className="space-y-3">
-          {LINKS.map((link) => {
-            const content = (
-              <div className="group flex items-center justify-between p-4 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] hover:border-white/[0.15] transition-all duration-200">
-                <div className="flex items-center gap-3.5">
-                  <div className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    {link.icon}
+        {/* Monumental Typographic Statement */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="py-16 sm:py-24 border-b border-[rgba(242,239,233,0.12)]"
+        >
+          <p className="font-mono text-xs uppercase tracking-widest text-[#D92B1E] mb-6">
+            Connect · Direct Line
+          </p>
+
+          <h1 className="text-[11vw] sm:text-[7.5vw] lg:text-[6.2vw] font-medium tracking-[-0.035em] leading-[0.94] text-[#F2EFE9] max-w-5xl">
+            GOOD THINGS
+            <br />
+            START WITH A
+            <br />
+            <em className="font-serif italic font-normal text-[#D92B1E]">
+              CONVERSATION.
+            </em>
+          </h1>
+
+          {/* Prominent Interactive Email Element */}
+          <div className="mt-14 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+            <a
+              href="mailto:supratimdhara0@gmail.com"
+              data-cursor="MAIL"
+              className="group inline-flex items-baseline gap-3 text-2xl sm:text-4xl font-serif text-[#F2EFE9] border-b border-[rgba(242,239,233,0.28)] pb-2 hover:border-[#D92B1E] hover:text-[#D92B1E] transition-colors w-fit"
+            >
+              <span>supratimdhara0@gmail.com</span>
+              <ArrowUpRight size={22} className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex items-center gap-2 border border-[rgba(242,239,233,0.2)] bg-[#141416] px-4 py-2 font-mono text-xs uppercase tracking-widest text-[#F2EFE9] hover:border-[#F2EFE9] transition-colors w-fit cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check size={13} className="text-[#D92B1E]" />
+                  <span className="text-[#D92B1E]">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy size={13} />
+                  <span>Copy Address</span>
+                </>
+              )}
+            </button>
+          </div>
+        </motion.div>
+
+        {/* Availability & Channel Directory */}
+        <div className="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-5 space-y-4">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#8E8C86]">
+              Availability
+            </p>
+            <p className="text-base sm:text-lg text-[#F2EFE9] leading-relaxed max-w-md">
+              Available for interesting engineering opportunities, systems architecture, and
+              technical collaborations globally.
+            </p>
+            <p className="font-mono text-xs text-[#8E8C86]">
+              Based in Kolkata, India.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 border-t border-[rgba(242,239,233,0.12)]">
+            {CHANNELS.map((ch) => {
+              const row = (
+                <div className="group flex items-baseline justify-between py-4 px-2 border-b border-[rgba(242,239,233,0.12)] hover:bg-[#141416] transition-colors">
+                  <div className="flex items-baseline gap-5">
+                    <span className="font-mono text-xs text-[#D92B1E]">{ch.index}</span>
+                    <span className="text-lg sm:text-xl font-serif text-[#F2EFE9] group-hover:text-[#D92B1E] transition-colors">
+                      {ch.label}
+                    </span>
                   </div>
-                  <div>
-                    <div className="text-sm font-medium text-white group-hover:text-white transition-colors">
-                      {link.title}
-                    </div>
-                    <div className="text-xs text-[#777777] font-mono mt-0.5">
-                      {link.subtitle}
-                    </div>
+                  <div className="flex items-center gap-2 font-mono text-xs text-[#8E8C86] group-hover:text-[#F2EFE9] transition-colors">
+                    <span>{ch.handle}</span>
+                    <ArrowUpRight size={13} />
                   </div>
                 </div>
-                <ArrowUpRight
-                  size={16}
-                  className="text-[#666666] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                />
-              </div>
-            );
+              );
 
-            return link.isExternal ? (
-              <a
-                key={link.title}
-                href={link.url}
-                target={link.url.startsWith("mailto:") ? "_self" : "_blank"}
-                rel="noopener noreferrer"
-                className="block"
-              >
-                {content}
-              </a>
-            ) : (
-              <Link key={link.title} href={link.url} className="block">
-                {content}
-              </Link>
-            );
-          })}
-        </div>
-
-        {/* Direct Quick Copy Button */}
-        <div className="mt-6 pt-6 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-[#888888]">
-          <span>supratimdhara0@gmail.com</span>
-          <button
-            onClick={copyEmail}
-            className="hover:text-white transition-colors flex items-center gap-1.5"
-          >
-            {copied ? (
-              <>
-                <Check size={13} className="text-emerald-400" />
-                <span className="text-emerald-400">Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy size={13} />
-                <span>Copy</span>
-              </>
-            )}
-          </button>
+              return ch.external ? (
+                <a
+                  key={ch.label}
+                  href={ch.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block"
+                >
+                  {row}
+                </a>
+              ) : (
+                <Link key={ch.label} href={ch.href} className="block">
+                  {row}
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </div>
-
-      {/* Footer */}
-      <footer className="text-center text-xs font-mono text-[#444444] mt-16">
-        © {new Date().getFullYear()} Supratim Dhara
-      </footer>
-    </div>
+    </main>
   );
 }
