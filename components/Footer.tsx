@@ -71,7 +71,7 @@ export default function Footer() {
               <ArrowUpRight size={12} />
             </a>
             <a
-              href="https://www.instagram.com/stilldhara/"
+              href="https://www.instagram.com/still_dhara/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 hover:text-[#F2EFE9] transition-colors"

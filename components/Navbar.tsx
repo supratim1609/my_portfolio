@@ -264,7 +264,7 @@ export function Navbar() {
                   X
                 </a>
                 <a
-                  href="https://www.instagram.com/stilldhara/"
+                  href="https://www.instagram.com/still_dhara/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center min-h-[44px] hover:text-[#F2EFE9] transition-colors"

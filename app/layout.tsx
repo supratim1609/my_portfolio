@@ -142,7 +142,7 @@ export default function RootLayout({
           "https://www.linkedin.com/in/supratimdhara/",
           "https://x.com/supratimtwt",
           "https://github.com/supratim1609",
-          "https://www.instagram.com/stilldhara/",
+          "https://www.instagram.com/still_dhara/",
           "https://medium.com/@supratimdhara0"
         ],
         "knowsAbout": [

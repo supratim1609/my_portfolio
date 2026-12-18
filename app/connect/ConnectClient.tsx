@@ -31,7 +31,7 @@ const CHANNELS = [
     index: "04",
     label: "Instagram",
     handle: "@stilldhara",
-    href: "https://www.instagram.com/stilldhara/",
+    href: "https://www.instagram.com/still_dhara/",
     external: true,
   },
   {
